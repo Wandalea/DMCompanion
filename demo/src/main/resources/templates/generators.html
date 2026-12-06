@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head}"></head>
+<body class="font-body min-h-screen">
+  <div th:replace="~{fragments :: navbar}"></div>
+
+  <main class="mx-auto max-w-7xl px-6 py-10">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h1 class="mt-3 font-display text-3xl font-black tracking-tight text-slate-50 sm:text-4xl">Item Generator</h1>
+        <p class="mt-2 max-w-2xl text-sm text-slate-400">Item generator - each roll queries the Spring Boot backend and renders the result below.</p>
+      </div>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="card p-5">
+        <div class="flex items-center gap-3"><span class="text-3xl">&#129529;</span><h2 class="font-display text-lg font-bold text-slate-100">Item</h2></div>
+        <p class="mt-2 text-sm text-slate-400">Lorem Ipsum</p>
+        <button class="btn-primary mt-4 w-full justify-center" id="gen-item" onclick="gen('item')">Generate item</button>
+      </div>
+    </div>
+
+    <div class="mt-8">
+      <h2 class="font-display text-lg font-bold text-slate-100">Result</h2>
+      <div id="result" class="result-box mt-3">
+        <p class="text-sm text-slate-500">Result appears here.</p>
+      </div>
+    </div>
+  </main>
+
+  <div th:replace="~{fragments :: footer}"></div>
+
+  <script>
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[c]));
+    async function gen(type) {
+      const btn = document.getElementById('gen-' + type);
+      const result = document.getElementById('result');
+      btn.textContent = 'Rolling...'; btn.disabled = true;
+      result.innerHTML = '<p class="text-sm text-slate-400">Rolling the dice...</p>';
+      try {
+        const res = await fetch('/api/generate/' + type);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const json = await res.json();
+        if (json.error) { result.innerHTML = '<p class="text-sm text-red-400">' + esc(json.error) + '</p>'; return; }
+        const title = json.name || json.title || json.school || type;
+        const rows = Object.entries(json)
+          .filter(([k]) => k !== 'error' && k !== 'type')
+          .map(([k, v]) => '<div class="flex items-start justify-between gap-6 border-b border-white/5 py-2 last:border-0"><span class="shrink-0 text-[11px] font-mono uppercase tracking-wider text-slate-500">' + esc(k) + '</span><span class="text-right text-sm text-slate-100">' + esc(String(v)) + '</span></div>')
+          .join('');
+        result.innerHTML = '<div class="flex items-center gap-3"><span class="text-3xl">&#x1F3B2;</span><h2 class="font-display text-2xl font-bold text-arcane-200">' + esc(title) + '</h2></div><div class="mt-4">' + rows + '</div>';
+      } catch (e) {
+        result.innerHTML = '<p class="text-sm text-red-400">Could not reach the generator. Is the app running?</p>';
+      } finally {
+        btn.textContent = 'Generate ' + type; btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
