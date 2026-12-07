@@ -34,6 +34,7 @@ public class generators{
     public Map<String, Object> generate(@PathVariable String type) {
         switch (type.toLowerCase()) {
             case "item": return genItem();
+            case "spell": return RandGenSpell();
             default:
                 Map<String, Object> err = new HashMap<>();
                 err.put("error", "unknown type: " + type);
@@ -58,11 +59,14 @@ public class generators{
             case "Common":
             case "Uncommon":
               tier = 1;
+              break;
             case "Rare" :
             case "Very Rare":
                tier = 2;
+               break;
             case "Legendary":
                 tier = 3;
+                break;
             default:
               tier = 1;
         };
@@ -82,5 +86,40 @@ public class generators{
         item.put("stat", bonus);
         item.put("flavor", flavor);
         return item;
+    }
+
+
+    private Map<String, Object> RandGenSpell() {
+        String level = weightedPick(
+            new String[]{"Cantrip", "Level 1", "Level 2", "Level 3", "Level 4", "Level 5", "Level 6", "Level 7", "Level 8", "Level 9"},
+            new int[]{25, 20, 15, 12, 10, 7, 5, 3, 2, 1 });
+        String type = pick(List.of("Abjuration", "Conjuration", "Divination", "Enchantment","Illusion", "Necromancy","Evocation", "Transmutation"));
+        String prefix = pick(List.of("Gleaming", "Runed", "Whispering", "Sacred", "Ancient", "Astral", "Cursed", "Wandering", "Ruined", "Shattered", "Dark", "Light", "Frozen", "Etherial", "Forbidden", "Phantom"));
+        String base = type.equals("Abjuration") ? pick(List.of("Protection", "Ward", "Barrier", "Dispell", "Banishment", "Aegis"))
+            : type.equals("Conjuration") ? pick(List.of("Summon", "Create", "Destruction", "Conjuration", "Spirit", "Guardian", "Portal", "Beast", "Lament"))
+            : type.equals("Divination") ? pick(List.of("Scrying", "Vision", "Insight", "Future", "Past"))
+            : type.equals("Enchantment") ? pick(List.of("Charm", "Fear", "Command", "Force"))
+            : type.equals("Illusion")  ? pick(List.of("Image", "Illusion", "Mirage","Veil"))
+            : type.equals("Necromancy") ? pick(List.of("Decay", "Curse", "Drain", "Touch"))
+            : type.equals("Evocation") ? pick(List.of("Blast", "Bolt", "Burst", "Strike"))
+            : pick(List.of("Shift", "Alteration", "Transfomation"));
+
+        String DamageType = pick(List.of("Cold", "Psychic", "Fire", "Poison", "Lighning", "Radiant", "Necrotic", "Thunder", "Acid"));
+        String flavor = pick(List.of(
+            "This spell finds you in the form of an old friend",
+            "A scroll appears in your hands gifting you its power",
+            "The old spellbook shudders in your grasp before it disentegrates leaving you with only one page.",
+            "It seems you are being watched over by a benvolent spirit, they gave you a spell.",
+            "After hours in the library you have mastered a new spell.",
+            "It seems that the last potionyou drank had an unknown side effect, you gained a spell"
+        ));
+
+        Map<String, Object> spell = new HashMap<>();
+        spell.put("name", prefix + " " + base);
+        spell.put("rarity", level);
+        spell.put("type", type);
+        spell.put("Damage Type", DamageType);
+        spell.put("flavor", flavor);
+        return spell;
     }
 }
