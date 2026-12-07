@@ -35,6 +35,7 @@ public class generators{
         switch (type.toLowerCase()) {
             case "item": return genItem();
             case "spell": return RandGenSpell();
+            case "enemy": return genEnemy();
             default:
                 Map<String, Object> err = new HashMap<>();
                 err.put("error", "unknown type: " + type);
@@ -122,4 +123,74 @@ public class generators{
         spell.put("flavor", flavor);
         return spell;
     }
-}
+
+    private Map<String, Object> genEnemy() {
+        String cr = weightedPick(
+            new String[]{"0", "1/4", "1/2", "1", "3", "5", "10"},
+            new int[]{30, 25, 15, 15, 8, 5, 2});
+        String type = pick(List.of(
+            "Aberration", "Beast", "Celestial", "Construct",
+            "Dragon", "Elemental", "Fey", "Fiend", "Giant", "Humanoid", "Monstrosity", "Ooze", "Plant", "Undead"
+        ));
+         String base = type.equals("Aberration") ? pick(List.of("Mind flayer", "Aboleth", "Flumph", "Beholder", "Cloaker", "Spectator"))
+            : type.equals("Beast") ? pick(List.of("Ankylosaurus", "Abyssal Drake", "Bluespawn stormlizard", "Bone-moth", "Dire lion", "Dire shark", "Doomspinner spider", "Dire wolf", "Fey panther"))
+            : type.equals("Celestial") ? pick(List.of("Ki-rin", "Deva", "Couatl", "Hollyphant", "Aurumach"))
+            : type.equals("Construct") ? pick(List.of("Golem", "Tomb tapper", "Helmed horror", "Animated armor"))
+            : type.equals("Dragon")  ? pick(List.of("Amethyst dragon", "Black dragon", "White dragon","Blue dragon"))
+            : type.equals("Elemental") ? pick(List.of("Dao", "Djinni", "Efreeti", "Phoenix"))
+            : type.equals("Fey") ? pick(List.of("Dryad", "Redcap", "Blink dog", "Boggle"))
+            : type.equals("Fiend") ? pick(List.of("Chain devil", "Balor", "Cambion", "Abyssal chicken"))
+            : type.equals("Giant") ? pick(List.of("Troll", "Cloud giant", "Storm giant", "Ogre"))
+            : type.equals("Humanoid") ? pick(List.of("Drow", "Tiefling", "Elf", "Changeling"))
+            : type.equals("Monstrosity") ? pick(List.of("Displacer beast", "Tressym", "Naga", "Abominable yeti"))
+            : type.equals("Ooze") ? pick(List.of("Oblex", "Black pudding", "Grey ooze", "Slithering tracker"))
+            : type.equals("Plant") ? pick(List.of("Kelpie", "Wood woad", "Blight", "Assassin vine"))
+            : pick(List.of("Nightwalker", "Litch", "Vampire", "Alhoon"));
+        int hp = RANDOM.nextInt(250);
+        String weapon = pick(List.of("Claw", "Bite", "Slash", "Stab", "Magic", "Force"));
+        String attack = "+" + (RANDOM.nextInt(5) + 2) + " " + weapon;
+        int ac = 12 + RANDOM.nextInt(8);
+        int xp;
+        switch (cr) {
+            case "0":
+              xp = 50;
+              break;
+            case "1/4" :
+                xp = 100;
+                break;
+            case "1/2":
+               xp = 200;
+               break;
+            case "1":
+                xp = 300;
+                break;
+            case "3":
+                xp = 700;
+                break;
+            case "5":
+                xp = 1000;
+                break;
+            case "10":
+                xp = 2000;
+                break;
+            default:
+              xp = 100;
+        };
+        String flavor = pick(List.of(
+            "As you traverse the old side road you are ambushed",
+            "The light of the fire dims and as you settle to rest for the night you hear a rustle in the trees",
+            "You enter the shop only to feel a chill run down your spine and hear a loud thump in the next room",
+            "Your current quest leads you into battle"
+        ));
+
+        Map<String, Object> enemy = new HashMap<>();
+        enemy.put("name", base);
+        enemy.put("type", "Enemy");
+        enemy.put("cr", cr);
+        enemy.put("hp", hp);
+        enemy.put("attack", attack);
+        enemy.put("ac", ac);
+        enemy.put("xp", xp);
+        enemy.put("flavor", flavor);
+        return enemy;
+}};
