@@ -1,4 +1,4 @@
-package com.DMCompanion.demo;
+package com.wandalea.DMCompanion;
 
 import java.util.HashMap;
 import java.util.List;
@@ -54,15 +54,15 @@ public class generators{
             : type.equals("Item")  ? pick(List.of("Crown", "Circlet", "Ring","Cloak", "Bag"))
             : pick(List.of("Elixir", "Draught", "Potion"));
         int tier;
-        switch (rarity) {  
-            case "Common": 
+        switch (rarity) {
+            case "Common":
             case "Uncommon":
               tier = 1;
             case "Rare" :
             case "Very Rare":
-               tier = 2;  
+               tier = 2;
             case "Legendary":
-                tier = 3; 
+                tier = 3;
             default:
               tier = 1;
         };
