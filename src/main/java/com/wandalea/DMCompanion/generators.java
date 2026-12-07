@@ -36,6 +36,7 @@ public class generators{
             case "item": return genItem();
             case "spell": return RandGenSpell();
             case "enemy": return genEnemy();
+            case "equipment": return genEquipment();
             default:
                 Map<String, Object> err = new HashMap<>();
                 err.put("error", "unknown type: " + type);
@@ -193,4 +194,137 @@ public class generators{
         enemy.put("xp", xp);
         enemy.put("flavor", flavor);
         return enemy;
-}};
+};
+
+
+private Map<String, Object> genEquipment() {
+         String rarity = weightedPick(
+            new String[]{"Common", "Uncommon", "Rare", "Legendary"},
+            new int[]{50, 30, 14, 6}
+        );
+        String type = pick(List.of("Weapon", "Armor", "Shield", "Adventuring gear", "Tool", "Ammunition"));
+        String base = type.equals("Weapon") ? pick(List.of("Sword", "Long sword", "Bow", "Dagger", "Rapier", "Flail", "Axe", "Quarterstaff", "Sickle"))
+            : type.equals("Armor") ? pick(List.of("Chain mail", "Ring mail", "Leather", "Plate", "Leather", "Breastplate", "Scale mail", "Hide", "Padded"))
+            : type.equals("Shield") ? pick(List.of("Shield", "Sentinel Shield", "Animated Shield", "Spellguard Shield"))
+            : type.equals("Adventuring gear") ? pick(List.of("Alchemist's fire", "", "Antigravity belt", "Antitoxin"))
+            : type.equals("Tool")  ? pick(List.of("Analysis tools", "Alchemist's supplies", "Disguise kit","Herbalism kit"))
+            : pick(List.of("Needles", "Bolts", "Energy cells", "Arrows"));
+        String name = base;
+        String attack = "";
+        String ac = "";
+        int cost;
+        if (type.equals("Weapon")) {
+            name = pick(List.of("Sword", "Long sword", "Bow", "Dagger", "Rapier", "Flail", "Axe", "Quarterstaff", "Sickle"));
+            switch (name) {
+                case "Sword":
+                    attack = RANDOM.nextInt(3) +"d8"+" slashing";
+                    break;
+                case "Long sword":
+                    attack = RANDOM.nextInt(3) +"d12"+" slashing";
+                    break;
+                case "Bow":
+                    attack = RANDOM.nextInt(3) +"d10"+" piercing";
+                    break;
+                case "Dagger":
+                    attack = RANDOM.nextInt(3) +"d6"+ " +" + RANDOM.nextInt(4) +" slashing";
+                    break;
+                case "Rapier":
+                    attack = RANDOM.nextInt(3) +"d6"+" piercing";
+                    break;
+                case "Flail":
+                    attack = RANDOM.nextInt(3) +"d10"+" bludgeoning";
+                    break;
+                case "Axe":
+                    attack = RANDOM.nextInt(3) +"d12"+" slashing";
+                    break;
+                case "Quarterstaff":
+                    attack = RANDOM.nextInt(3) +"d8 + 2d4"+" piercing";
+                    break;
+                case "Sickle":
+                    attack = RANDOM.nextInt(3) +"d12 slashing";
+                    break;
+                default:
+                    attack = "1d6 piercing";
+            }
+            ac = "";
+            cost = RANDOM.nextInt(1500);
+        } else if (type.equals("Armor")) {
+            name = pick(List.of("Chain mail", "Ring mail", "Leather", "Plate", "Breastplate", "Scale mail", "Hide", "Padded"));
+            switch (name) {
+                case "Chain mail":
+                case "Ring mail":
+                case "Leather":
+                case "Plate":
+                case "Breastplate":
+                case "Scale mail":
+                case "Hide":
+                case "Padded":
+                    ac = "+" + RANDOM.nextInt(8)+ " AC";
+                    break;
+                default:
+                    ac = "+2 AC";
+            };
+            cost = 250 + RANDOM.nextInt(1000);
+        } 
+        else if (type.equals("Shield")){
+            name = pick(List.of("Shield", "Sentinel Shield", "Animated Shield", "Spellguard Shield"));
+            switch (name) {
+                case "Shield":
+                    ac = "+2 AC";
+                    break;
+                case "Sentinel Shield":
+                    ac = "+5 AC";
+                    break;
+                case "Animated Shield":
+                    ac = "+6 AC";
+                    break;
+                case "Plate":
+                    ac = "+8 AC";
+                    break;
+                case "Spellguard Shield":
+                    ac = "+6 AC";
+                    break;
+                default:
+                    ac = "+2 AC";
+            };
+            cost = 50 + RANDOM.nextInt(1000);
+        } 
+        else if (type.equals("Ammunition")){
+            name = pick(List.of("Needles", "Bolts", "Energy cells", "Arrows"));
+            switch (name){
+                case "Needles":
+                case "Bolts":
+                case "Arrows":
+                    attack = "1d6 piercing";
+                    break;
+                case "Energy cells":
+                    attack = "3d6 Radiant";
+                    break;
+                default:
+                    attack = "2d6 damage";   
+            }
+            cost = 50 + RANDOM.nextInt(1000);
+        }
+        else{
+            cost = 50 + RANDOM.nextInt(150);
+        }
+            
+         
+       
+        String flavor = pick(List.of(
+            "The market has lots of supplies to grab",
+            "You found this in a chest",
+            "Behind a old tree in the closest forest you found this",
+            "What luck you have to have come across this."
+        ));
+
+        Map<String, Object> equip = new HashMap<>();
+        equip.put("name", name);
+        equip.put("type", type);
+        equip.put("rarity", rarity);
+        equip.put("attack", attack);
+        equip.put("ac", ac);
+        equip.put("cost", cost + " gp");
+        equip.put("flavor", flavor);
+        return equip;
+    }}
