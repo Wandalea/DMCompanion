@@ -1,12 +1,22 @@
-:root { color-scheme: dark; }
+:root { color-scheme: dark; --site-footer-h: 3.5rem; }
 * { scrollbar-width: thin; scrollbar-color: rgba(167,139,250,.35) transparent; }
 body {
+  padding-bottom: var(--site-footer-h);
   background:
     radial-gradient(1100px 700px at 78% -10%, rgba(124,58,237,.30), transparent 60%),
     radial-gradient(900px 620px at 8% 112%, rgba(249,115,22,.11), transparent 55%),
     #020617;
   min-height: 100vh;
 }
+.site-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--site-footer-h);
+  width: 100%;
+}
+
 ::-webkit-scrollbar { width: 9px; height: 9px; }
 ::-webkit-scrollbar-thumb { background: rgba(167,139,250,.30); border-radius: 99px; }
 ::-webkit-scrollbar-track { background: transparent; }

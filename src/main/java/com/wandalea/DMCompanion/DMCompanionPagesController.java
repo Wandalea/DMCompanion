@@ -11,4 +11,7 @@ public class DMCompanionPagesController {
 
     @GetMapping("/generators")
     public String generators() { return "generators"; }
+
+    @GetMapping("/die-roller")
+    public String dieRoller() { return "die-roller"; }
 }
