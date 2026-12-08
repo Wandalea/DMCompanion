@@ -1,6 +1,7 @@
 package com.wandalea.DMCompanion;
 
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
@@ -37,6 +38,7 @@ public class generators{
             case "spell": return RandGenSpell();
             case "enemy": return genEnemy();
             case "equipment": return genEquipment();
+            case "species-name": return nameGen();
             default:
                 Map<String, Object> err = new HashMap<>();
                 err.put("error", "unknown type: " + type);
@@ -263,7 +265,7 @@ private Map<String, Object> genEquipment() {
                     break;
                 default:
                     ac = "+2 AC";
-            };
+            }
             cost = 250 + RANDOM.nextInt(1000);
         } 
         else if (type.equals("Shield")){
@@ -286,7 +288,7 @@ private Map<String, Object> genEquipment() {
                     break;
                 default:
                     ac = "+2 AC";
-            };
+            }
             cost = 50 + RANDOM.nextInt(1000);
         } 
         else if (type.equals("Ammunition")){
@@ -327,4 +329,72 @@ private Map<String, Object> genEquipment() {
         equip.put("cost", cost + " gp");
         equip.put("flavor", flavor);
         return equip;
-    }}
+    }
+
+    private Map<String, Object> nameGen() {
+        String species = pick(List.of("Human", "Elf", "Dwarf", "Gnome", "Halfling", "Tiefling", "Aasimar", "Dragonborn", "Goliath", "Orc"));
+        String firstName = "";
+        String lastName = "";
+       switch (species){
+        case "Human":
+            firstName = pick(List.of("Alden", "Lyra", "Garrick", "Lucian", "Ash", "Quinn", "Althea", "Theren", "Cedric", "Wren"));
+            lastName = pick(List.of("Ashford", "Crestfall", "Latavia", "Ruic", "Vadair", "Thorne", "Colas", "Vitali", "Morric", "Ravenholm"));
+            break;
+        case "Elf":
+            firstName = pick(List.of("Ivellios", "Thorin", "Torbera", "Dagnal", "Diesa", "Harbek", "Oskar", "Dain", "Eldeth", "Orin"));
+            lastName = pick(List.of("Amakiir", "Galanodel", "Holimion", "Liadon", "Naïlo", "Meliamne", "Xiloscient", "Siannodel", "Sylvaranth", "Floshem"));
+            break;
+        case "Dwarf":
+            firstName = pick(List.of("Flint", "Beiro", "Ielenia", "Quelenna", "Vadania", "Elen", "Nyx", "Caer", "Silaqui", "Varis"));
+            lastName = pick(List.of("Battlehammer", "Frostbeard", "Fireforge", "Fireheart", "Blackbanner", "Copperhearth", "Quarrymaster", "Shattershield", "Ironstar", "Rustfire"));
+            break;
+        case "Gnome":
+            firstName = pick(List.of("Bix", "Pip", "Twig", "Wisp", "Roondar", "Kellen", "Breena", "Lilli", "Orla", "Roywyn"));
+            lastName = pick(List.of("Beren", "Folkor", "Murnig", "Nackle", "Raulnor", "Timbers", "Boffin", "Fabblestabble", "Glittergem", "Leffery"));
+            break;
+        case "Halfling":
+            firstName = pick(List.of("Alton", "Corrin", "Andry", "Cora", "Portia", "Eldon", "Osborn", "Merric", "Finnan", "Finnan"));
+            lastName = pick(List.of("Brushgather", "Brushgather", "Greenbottle", "High-hill", "Hilltopple", "Leagallow", "Thorngage", "Tealeaf", "Underbough", "Tosscobble"));
+            break;
+        case "Tiefling":
+            firstName = pick(List.of("Akmenos", "Criella", "Damakos", "Bryseis", "Orianna", "Iados", "Kairon", "Azazel", "Mal", "Zariel"));
+            lastName = pick(List.of("Ashborn", "Truesong", "Dawnseeker", "Mordai", "Vaelis", "Ravencrest", "Blight", "Frostveil", "Mire", "Nightshade"));
+            break;
+        case "Aasimar":
+            firstName = pick(List.of("Arael", "Drinma", "Nijena", "Cernan", "Zaigan", "Tural", "Imesah", "Niramour", "Arken", "Lux"));
+            lastName = pick(List.of("Starfall", "Pureheart", "Gracewind", "Silverwing", "Zaigan", "Wyran", "Valtyra", "Ondrea", "Duskfeather", "Cronwier"));
+            break;
+        case "Dragonborn":
+            firstName = pick(List.of("Balasar", "Nadarr", "Harann", "Rhogar", "Kava", "Nala", "Pyre", "Drak", "Ember", "Thava"));
+            lastName = pick(List.of("Daardendrian", "Delmirev", "Myastan", "Norixius", "Stormscale", "Cinderclaw", "Prismscale", "Sora", "Starshard", "Voidcrest"));
+            break;
+        case "Goliath":
+            firstName = pick(List.of("Aukan", "Pethani", "Orilo", "Pethani", "Uthal", "Kaelen", "Maluk", "Thalai", "Nalla", "Maveith"));
+            lastName = pick(List.of("Thuliaga", "Stoneborn", "Vaelithino", "Elanithino", "Kalagiano", "Skywatcher", "Rimewalker", "Miststride", "Windcaller", "Granitefist"));
+            break;
+        case "Orc":
+            firstName = pick(List.of("Mog", "Gorak", "Holg", "Dench", "Volen", "Grisha", "Raga", "Yevelda", "Kor", "Thar"));
+            lastName = pick(List.of("Bloodfist", "Grimscar", "Redfang", "Wolfbrother", "Skullcleaver", "Stonefist", "Icehunt", "Deathmoon", "Brokenbone", "Maruk"));
+            break;
+        
+       }
+       
+        
+        String flavor = pick(List.of(
+            "This name seems familiar",
+            "A name of old",
+            "A name once known, now lost",
+            "A name written in a dead language sends shivers down the spine", 
+            "The name of an old friend"
+        ));
+
+        Map<String, Object> name = new LinkedHashMap<>();
+        name.put("firstname", firstName);
+        name.put("lastname", lastName);
+        name.put("species", species);
+        name.put("flavor", flavor);
+        return name;
+    }
+
+}
+
