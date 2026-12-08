@@ -106,7 +106,7 @@ public class generators{
             : type.equals("Evocation") ? pick(List.of("Blast", "Bolt", "Burst", "Strike"))
             : pick(List.of("Shift", "Alteration", "Transfomation"));
 
-        String DamageType = pick(List.of("Cold", "Psychic", "Fire", "Poison", "Lighning", "Radiant", "Necrotic", "Thunder", "Acid"));
+        String DamageType = pick(List.of("🧊 Cold 🧊", "🔮 Psychic 🔮", "🔥 Fire 🔥", "🐍 Poison 🐍", "⚡ Lightning ⚡", "☀️ Radiant ☀️", "⚰️ Necrotic ⚰️", "🌩 Thunder 🌩", "🧪 Acid 🧪"));
         String flavor = pick(List.of(
             "This spell finds you in the form of an old friend",
             "A scroll appears in your hands gifting you its power",
