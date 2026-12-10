@@ -39,6 +39,7 @@ public class generators{
             case "enemy": return genEnemy();
             case "equipment": return genEquipment();
             case "species-name": return nameGen();
+            case "npc": return genNpc();
             default:
                 Map<String, Object> err = new HashMap<>();
                 err.put("error", "unknown type: " + type);
@@ -389,12 +390,39 @@ private Map<String, Object> genEquipment() {
         ));
 
         Map<String, Object> name = new LinkedHashMap<>();
-        name.put("firstname", firstName);
-        name.put("lastname", lastName);
+        name.put("firstName", firstName);
+        name.put("lastName", lastName);
         name.put("species", species);
         name.put("flavor", flavor);
         return name;
     }
 
+    private Map<String, Object> genNpc() {
+        Map<String, Object> base = nameGen();
+        String characterType = pick(List.of(
+            "Barkeep", "Minstrel", "Scout", "Informant", "Sailor",
+            "Pirate", "King", "Princess", "Scholar", "Herbalist", "Apothecary", "Blacksmith", "Merchant", "Alchemist", "Guard", "Adventurer", "Cartographer"
+        ));
+
+        String title = pick(List.of("The Iron Cleve", "The Raging Mountain", "The Shadow", "The Fallen", "The Unbroken", "The Infallable", "The Cold One", "The Forgotten"));
+        int level = 1 + RANDOM.nextInt(19);
+        int hp = 8 + level * 5 + RANDOM.nextInt(30);
+        int ac = 14 + RANDOM.nextInt(6);
+        int xp = 500 * level * level;
+
+        Map<String, Object> npc = new HashMap<>();
+        npc.put("characterType", characterType);
+        npc.put("name", base.get("firstName") + " " + base.get("lastName").toString());
+        npc.put("title", title);
+        npc.put("level", level);
+        npc.put("hp", hp);
+        npc.put("ac", ac);
+        npc.put("xp", xp);
+        npc.put("flavor", base.get("flavor"));
+        return npc;
+    }
+
 }
+
+
 
