@@ -5,6 +5,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -40,6 +41,7 @@ public class generators{
             case "equipment": return genEquipment();
             case "species-name": return nameGen();
             case "npc": return genNpc();
+            case "character" : return genCharacter();
             default:
                 Map<String, Object> err = new HashMap<>();
                 err.put("error", "unknown type: " + type);
@@ -413,6 +415,7 @@ private Map<String, Object> genEquipment() {
         Map<String, Object> npc = new HashMap<>();
         npc.put("characterType", characterType);
         npc.put("name", base.get("firstName") + " " + base.get("lastName").toString());
+        npc.put("species", base.get("species"));
         npc.put("title", title);
         npc.put("level", level);
         npc.put("hp", hp);
@@ -422,6 +425,26 @@ private Map<String, Object> genEquipment() {
         return npc;
     }
 
+    private Map<String, Object> genCharacter() {
+        Map<String, Object> base = nameGen();
+        String classType = pick(List.of(
+            "Wizard", "Bard", "Fighter", "Paladin", "Cleric",
+            "Sorcerer", "Warlock", "Druid", "Ranger", "Blood Hunter", "Barbarian", "Monk", "Rogue", "Artificer" ));
+
+        int level = 1;
+        int hp = ThreadLocalRandom.current().nextInt(6, 14 + 1);
+        int ac = ThreadLocalRandom.current().nextInt(10, 14 + 1);
+            
+
+        Map<String, Object> npc = new HashMap<>();
+        npc.put("class", classType);
+        npc.put("name", base.get("firstName") + " " + base.get("lastName").toString());
+        npc.put("species", base.get("species"));
+        npc.put("level", level);
+        npc.put("hp", hp);
+        npc.put("ac", ac);
+        return npc;
+    }
 }
 
 
