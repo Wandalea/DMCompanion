@@ -60,10 +60,10 @@
         if (json.error) { result.innerHTML = '<p class="text-sm text-red-400">' + esc(json.error) + '</p>'; return; }
         const title = `${json.diceCount}d${json.dieType}`;
         const rows = Object.entries(json)
-          .filter(([k]) => k !== 'error' && k !== 'dieType' || k !== 'error' && k !== 'diceCount')
+          .filter(([k]) => k !== 'error' && k !== 'dieType' && k !== 'diceCount')
           .map(([k, v]) => '<div class="flex items-start justify-between gap-6 border-b border-white/5 py-2 last:border-0"><span class="shrink-0 text-[11px] font-mono uppercase tracking-wider text-slate-500">' + esc(k) + '</span><span class="text-right text-sm text-slate-100">' + esc(String(v)) + '</span></div>')
           .join('');
-        result.innerHTML = '<div class="flex items-center gap-3"><span class="text-3xl">&#x1F3B2;</span><h2 class="font-display text-2xl font-bold text-arcane-200">' + esc(title) + '</h2></div><div class="mt-4">' + rows + '</div>';
+        result.innerHTML = '<div class="flex items-center gap-3"><span class="text-3xl">&#x1F3B2;</span><h2 class="font-body text-2xl font-bold text-arcane-200">' + esc(title) + '</h2></div><div class="mt-4">' + rows + '</div>';
       } catch (e) {
         result.innerHTML = '<p class="text-sm text-red-400">Could not reach the generator. Is the app running?</p>';
       } finally {
